@@ -598,7 +598,7 @@
         "next": [
             "guild_flag_in_lobby"
         ],
-        "timeout": 3000,
+        "timeout": 4000,
         "on_error": [
             "guild_press_back"
         ]

@@ -17,13 +17,14 @@
         ]
     },
     "start_wait_boot": {
-        "desc": "启动等待器：45 秒内轮询「大厅 / 公告页 / 轻触画面 / 网络重连」，谁先出现就交给谁；45 秒没有任何目标就盲点一次再回来等（最多 4 轮 = 3 分钟）",
+        "desc": "启动等待器：45 秒内轮询「大厅 / 登录后确认弹窗 / 公告页 / 轻触画面 / 网络重连」，谁先出现就交给谁；45 秒没有任何目标就盲点一次再回来等（最多 4 轮 = 3 分钟）",
         "recognition": "DirectHit",
         "action": "DoNothing",
         "timeout": 45000,
         "max_hit": 4,
         "rate_limit": 1000,
         "next": [
+            "start_check_popup_confirm",
             "start_check_lobby",
             "start_wait_game_load",
             "start_tap_start",
@@ -61,6 +62,29 @@
             "start_all_end"
         ]
     },
+    "start_check_popup_confirm": {
+        "desc": "识别登录成功后弹出的签到/奖励弹窗（右下角「确认」按钮）：命中即结束启动流程并转交弹窗脚本",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1003,
+                    638,
+                    134,
+                    53
+                ],
+                "expected": [
+                    "确认"
+                ]
+            }
+        },
+        "timeout": 5000,
+        "rate_limit": 500,
+        "action": "DoNothing",
+        "next": [
+            "sign_check_reward"
+        ]
+    },
     "start_tap_start": {
         "desc": "点掉「轻触画面开始」；点完最多等 120 秒让公告页出来",
         "recognition": {
@@ -91,10 +115,12 @@
         "post_delay": 1500,
         "max_hit": 3,
         "next": [
+            "start_check_popup_confirm",
             "start_wait_game_load",
             "start_check_lobby"
         ],
         "on_error": [
+            "start_check_popup_confirm",
             "start_wait_game_load"
         ]
     },
@@ -173,6 +199,7 @@
             "start_close_activity_pop"
         ],
         "on_error": [
+            "start_check_popup_confirm",
             "start_check_lobby",
             "start_all_end"
         ]
@@ -247,6 +274,7 @@
             "start_agree_terms_1"
         ],
         "on_error": [
+            "start_check_popup_confirm",
             "start_wait_lobby"
         ]
     },
@@ -298,10 +326,12 @@
         },
         "post_delay": 1000,
         "next": [
+            "start_check_popup_confirm",
             "start_wait_lobby"
         ],
         "timeout": 30000,
         "on_error": [
+            "start_check_popup_confirm",
             "start_wait_lobby"
         ]
     },

@@ -87,7 +87,8 @@
         "repeat_delay": 2000,
         "next": [
             "click_penguin"
-        ]
+        ],
+        "post_delay": 1000
     },
     "click_penguin": {
         "desc": "点击企鹅，点击3次",
@@ -105,7 +106,8 @@
         "repeat_delay": 1000,
         "next": [
             "click_spring"
-        ]
+        ],
+        "post_delay": 1000
     },
     "click_spring": {
         "desc": "点击泉水，点击3次",
@@ -123,7 +125,8 @@
         "repeat_delay": 1000,
         "next": [
             "click_plant"
-        ]
+        ],
+        "post_delay": 1000
     },
     "click_plant": {
         "desc": "点击植物，点击3次",
@@ -141,7 +144,8 @@
         "repeat_delay": 1000,
         "next": [
             "click_care"
-        ]
+        ],
+        "post_delay": 1000
     },
     "click_care": {
         "desc": "点击照料，点击3次",
@@ -159,7 +163,8 @@
         "repeat_delay": 1000,
         "next": [
             "click_plant_area"
-        ]
+        ],
+        "post_delay": 1000
     },
     "click_plant_area": {
         "desc": "再次点击植物区域，点击3次",
@@ -177,7 +182,8 @@
         "repeat_delay": 1000,
         "next": [
             "click_back"
-        ]
+        ],
+        "post_delay": 1000
     },
     "click_back": {
         "desc": "点击返回按钮",
