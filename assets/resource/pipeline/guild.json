@@ -118,15 +118,23 @@
     },
     "guild_click_boss": {
         "desc": "点击世界首领战",
-        "recognition": "DirectHit",
-        "action": {
-            "type": "Click",
+        "recognition": {
+            "type": "OCR",
             "param": {
-                "target": [
-                    288,
-                    429
+                "roi": [
+                    245,
+                    446,
+                    96,
+                    22
+                ],
+                "expected": [
+                    "世界首领战"
                 ]
             }
+        },
+        "action": {
+            "type": "Click",
+            "param": {}
         },
         "next": [
             "guild_wait_boss_load"
@@ -137,7 +145,7 @@
         "recognition": "DirectHit",
         "action": "DoNothing",
         "pre_wait_freezes": 2000,
-        "timeout": 8000,
+        "timeout": 15000,
         "rate_limit": 1000,
         "on_error": [
             "guild_click_back"
@@ -598,10 +606,11 @@
         "next": [
             "guild_flag_in_lobby"
         ],
-        "timeout": 4000,
+        "timeout": 8000,
         "on_error": [
             "guild_press_back"
-        ]
+        ],
+        "pre_delay": 2000
     },
     "guild_end": {
         "desc": "流程结束",

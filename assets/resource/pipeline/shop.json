@@ -248,7 +248,8 @@
         "next": [
             "guard_disconnect",
             "shop_check_limit",
-            "shop_check_purchase"
+            "shop_check_purchase",
+            "shop_check_close"
         ],
         "on_error": [
             "guard_disconnect",

@@ -59,7 +59,8 @@
             "arena_click_npc_entry"
         ],
         "next": [
-            "arena_check_weekly_reward"
+            "arena_check_weekly_reward",
+            "arena_click_npc_entry"
         ]
     },
     "arena_check_weekly_reward": {

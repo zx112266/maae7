@@ -165,7 +165,8 @@
             "hunt_back_subjugate"
         ],
         "next": [
-            "hunt_check_quick_again"
+            "hunt_check_quick_again",
+            "hunt_check_battle_start"
         ]
     },
     "hunt_check_quick_again": {
@@ -416,6 +417,29 @@
         ],
         "on_error": [
             "hunt_detect_subjugate"
+        ]
+    },
+    "hunt_check_battle_start": {
+        "desc": "无快速战斗次数：识别准备页的「战斗开始」后返回",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1000,
+                    625,
+                    180,
+                    70
+                ],
+                "expected": [
+                    "战斗开始"
+                ]
+            }
+        },
+        "action": "DoNothing",
+        "rate_limit": 1000,
+        "timeout": 3000,
+        "next": [
+            "hunt_back_subjugate"
         ]
     }
 }
